@@ -13,10 +13,11 @@ const values=()=>Object.fromEntries(ids.map(id=>[id,$(id).value.trim()]));
 function buildSignature(data,mode,logoSource){
  const names=(mode==='zh'?[data.nameZh]:mode==='en'?[data.nameEn]:[data.nameEn,data.nameZh]).filter(Boolean);
  const titles=(mode==='zh'?[data.titleZh]:mode==='en'?[data.titleEn]:[data.titleEn,data.titleZh]).filter(Boolean);
- const font="Sohne, HarmonyOS_Sans, 'Microsoft YaHei', Arial, sans-serif";
+ const font="'Sohne Leicht', 'HarmonyOS Sans SC Light', 'Microsoft YaHei', Arial, sans-serif";
+ const headingFont="'Sohne Buch', 'HarmonyOS Sans SC Medium', 'Microsoft YaHei', Arial, sans-serif";
  const row=(content,style='')=>'<tr><td style="padding:0;'+style+'">'+content+'</td></tr>';
  let rows='';
- if(names.length) rows+=row(names.map(escapeHTML).join(' &nbsp; '),'font-size:17px;line-height:25px;font-weight:700;color:#171311;');
+ if(names.length) rows+=row(names.map(escapeHTML).join(' &nbsp; '),'font-family:'+headingFont+';font-size:17px;line-height:25px;font-weight:400;color:#171311;');
  if(titles.length) rows+=row(titles.map(escapeHTML).join(' · '),'padding-top:3px;font-size:13px;line-height:21px;color:#665e58;');
  const contacts=[];
  if(data.email)contacts.push('<a href="mailto:'+escapeHTML(data.email)+'" style="color:#5c5550;text-decoration:none;">'+escapeHTML(data.email)+'</a>');
@@ -28,7 +29,7 @@ function buildSignature(data,mode,logoSource){
  if(contacts.length) rows+=row(contacts.join('<br>'),'padding-top:9px;font-size:12px;line-height:20px;color:#5c5550;overflow-wrap:anywhere;');
  const logo=window.LOGOS[mode],width=154,height=Math.round(width*logo.height/logo.width);
  rows+=row('<img src="'+escapeHTML(logoSource||logo.src)+'" alt="'+(mode==='en'?'ZhenFund':'真格基金 ZhenFund')+'" width="'+width+'" height="'+height+'" style="display:block;width:'+width+'px;height:'+height+'px;border:0;" />','padding-top:18px;');
- return '<table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-family:'+font+';max-width:100%;background:#ffffff;"><tbody>'+rows+'</tbody></table>';
+ return '<table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-family:'+font+';font-weight:300;max-width:100%;background:#ffffff;"><tbody>'+rows+'</tbody></table>';
 }
 function render(){
  [['address','addressPresetZh','zh'],['addressEn','addressPresetEn','en']].forEach(([field,select,language])=>{
