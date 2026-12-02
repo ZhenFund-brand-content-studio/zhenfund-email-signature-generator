@@ -9,4 +9,5 @@ textarea{font:inherit;width:100%;min-width:0;background:#fff;border:1px solid #d
 .fields select{font:inherit;font-size:14px;width:100%;min-width:0;margin-top:8px;padding:11px 34px 11px 12px;border:1px solid #dcdad7;border-radius:7px;background-color:#fff;color:#24201e;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%278%27 viewBox=%270 0 12 8%27%3E%3Cpath d=%27M1 1l5 5 5-5%27 fill=%27none%27 stroke=%27%23716e6b%27 stroke-width=%271.5%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}.fields select:focus{outline:2px solid #b94320;outline-offset:2px}
 
 h1,h2,h3,strong,b{font-family:var(--font-title);font-weight:400}
-.translation-note{font-size:12px;color:#827d78;line-height:1.7;margin:0 0 16px}
+
+@font-face{font-family:"HarmonyOS Sans SC";src:url("fonts/HarmonyOS_Sans_Regular.ttf");font-weight:400;font-display:swap}@font-face{font-family:"HarmonyOS Sans SC Bold";src:url("fonts/HarmonyOS_Sans_Bold.ttf");font-weight:700;font-display:swap}@font-face{font-family:"Söhne";src:url("fonts/Sohne-Regular.otf");font-weight:400;font-display:swap}@font-face{font-family:"Söhne Halbfett";src:url("fonts/Sohne-Bold.otf");font-weight:600;font-display:swap}
