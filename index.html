@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>真格基金 · 邮件签名生成器</title><link rel="stylesheet" href="style.css?v=20261202-fonts"></head>
 <body><header><img src="assets/bi.png" alt="ZhenFund 真格基金"><span class="header-label">BRAND STUDIO</span></header>
-<main><section class="intro"><div class="eyebrow">ZhenFund Email signature generator</div><h1>真格邮件签名生成器</h1><p>填写信息，即可生成你的邮件签名～</p></section>
+<main><section class="intro"><div class="eyebrow">ZhenFund Email signature generator</div><h1>真格邮件签名生成器</h1></section>
 <div class="workspace"><section class="editor panel"><div class="panel-heading"><h2>编辑签名</h2><button id="reset" class="text-button" type="button">恢复示例</button></div>
-<form id="form"><fieldset><legend>签名语言</legend><div class="segments" role="group" aria-label="签名语言"><button type="button" data-lang="zh" aria-pressed="false">中文</button><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="bi" class="active" aria-pressed="true">中英文</button></div></fieldset>
+<form id="form"><fieldset><legend>签名语言</legend><div class="segments" role="group" aria-label="签名语言"><button type="button" data-lang="zh" class="active" aria-pressed="true">中文</button><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="bi" aria-pressed="false">中英文</button></div></fieldset>
 <fieldset><legend>个人信息</legend><div class="fields">
 <label data-field="zh">中文姓名<input id="nameZh" maxlength="40" autocomplete="off" placeholder="例如：韩硕"></label>
 <label data-field="en">英文姓名<input id="nameEn" maxlength="80" autocomplete="off" placeholder="例如：Shawn Han"></label>
@@ -17,7 +17,7 @@
 <label class="full">其他<textarea id="other" rows="3" maxlength="1000" placeholder="自定义内容，可换行填写"></textarea></label>
 </div></fieldset>
 </form></section>
-<section class="preview-column"><div class="preview-top"><div><h2>实时预览</h2><p id="versionLabel">中英文版 · 中英文logo</p></div><div class="view-switch" role="group" aria-label="预览宽度"><button type="button" id="desktop" class="active" aria-pressed="true">桌面</button><button type="button" id="mobile" aria-pressed="false">手机</button></div></div>
+<section class="preview-column"><div class="preview-top"><div><h2>实时预览</h2><p id="versionLabel">中文版 · 中文logo</p></div><div class="view-switch" role="group" aria-label="预览宽度"><button type="button" id="desktop" class="active" aria-pressed="true">桌面</button><button type="button" id="mobile" aria-pressed="false">手机</button></div></div>
 <div class="preview-stage"><article class="mail" id="mail"><div class="mail-chrome"><span class="mail-icon">M</span><span>新邮件 <small>NEW MESSAGE</small></span><span class="dots">···</span></div><div class="mail-subject"><span>主题</span> 期待与您交流</div><div class="mail-body"><div class="sample"><p>您好，</p><p>期待我们下一次交流。</p></div><div id="signature"></div></div></article></div>
 <div class="actions"><button type="button" class="primary" id="copy">复制邮件签名</button></div><p id="status" role="status" aria-live="polite">复制后，粘贴到邮箱设置中的「签名」区域。</p>
 <details class="help"><summary>如何在 Outlook 中设置邮件签名？</summary>
@@ -27,4 +27,4 @@
 <li><p>依次选择「邮件」→「撰写」，点击「添加签名」。</p><a href="assets/outlook-add-signature.png" target="_blank" rel="noopener"><img src="assets/outlook-add-signature.png" alt="在设置中依次选择邮件、撰写、添加签名" loading="lazy"></a></li>
 <li><p>从「真格邮件签名生成器」中点击「复制邮件签名」，粘贴到签名编辑区域。勾选「为新邮件设置默认值」和「设置答复和转发的默认值」，点击「保存」。</p><a href="assets/outlook-save-signature.png" target="_blank" rel="noopener"><img src="assets/outlook-save-signature.png" alt="粘贴签名，勾选新邮件及答复和转发的两项默认值，然后保存" loading="lazy"></a></li>
 </ol><p>点击截图可放大查看。</p></details>
-</section></div><footer>ZHENFUND <span>邮件签名生成器</span></footer></main><script src="assets/logos.js"></script><script src="app.js?v=20261202-fonts"></script></body></html>
+</section></div><footer>ZHENFUND BRAND STUDIO</footer></main><script src="assets/logos.js"></script><script src="app.js?v=20261202-zh-default"></script></body></html>
