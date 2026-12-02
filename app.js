@@ -96,7 +96,15 @@ $('form').addEventListener('compositionend',event=>{syncEnglish(event.target.id)
 $('form').addEventListener('submit',e=>e.preventDefault());
 $('reset').addEventListener('click',()=>{manualEnglish.clear();ids.forEach(id=>{$(id).value=demo[id];if(['nameEn','titleEn','addressEn'].includes(id))$(id).placeholder='';});render();});
 ['desktop','mobile'].forEach(id=>$(id).addEventListener('click',()=>{$('mail').classList.toggle('mobile',id==='mobile');['desktop','mobile'].forEach(k=>{$(k).classList.toggle('active',k===id);$(k).setAttribute('aria-pressed',String(k===id));});}));
+const copyToast=document.createElement('div');
+copyToast.id='copy-toast';copyToast.setAttribute('role','status');copyToast.setAttribute('aria-live','polite');copyToast.setAttribute('aria-atomic','true');
+copyToast.style.cssText='position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:1000;padding:12px 22px;border-radius:10px;background:#292523;color:#fff;font-size:15px;box-shadow:0 4px 20px #0002;pointer-events:none;max-width:calc(100vw - 32px);text-align:center;';
+copyToast.hidden=true;document.body.append(copyToast);
+let copyToastTimer;
+function hideCopyToast(){clearTimeout(copyToastTimer);copyToast.hidden=true;copyToast.textContent='';}
+function showCopyToast(){hideCopyToast();copyToast.hidden=false;copyToast.textContent='✓ 复制成功';copyToastTimer=setTimeout(hideCopyToast,2500);}
 $('copy').addEventListener('click',async()=>{
+ hideCopyToast();
  if(!validate())return;
  document.querySelector('details.help').open=true;
  const html=buildSignature(values(),lang),plain=$('signature').innerText;
@@ -108,6 +116,7 @@ $('copy').addEventListener('click',async()=>{
  const ok=document.execCommand('copy');selection.removeAllRanges();if(!ok)throw new Error('copy unavailable');
  }
  $('status').textContent='已复制签名。请粘贴到邮箱的签名编辑框，并发送测试邮件。';
+ showCopyToast();
  }catch(error){
  const selection=window.getSelection(),range=document.createRange();range.selectNodeContents($('signature'));selection.removeAllRanges();selection.addRange(range);
  $('status').textContent='自动复制不可用，已选中签名。请按 Ctrl+C（Mac 用 ⌘C）复制。';
