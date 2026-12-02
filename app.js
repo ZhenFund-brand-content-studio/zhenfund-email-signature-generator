@@ -7,7 +7,7 @@ const addressPresets={
  shenzhen:{zh:'深圳市南山区科发路19号华润置地大厦D座',en:'Tower D, China Resources Land Building, No. 19 Kefa Road, Nanshan District, Shenzhen'}
 };
 const demo={nameZh:'小真',nameEn:'Zhen Xiao',titleZh:'品牌团队',titleEn:'Brand Team',email:'zhen@zhenfund.com',phone:'+86 138 0000 0000',wechat:'',address:addressPresets.beijing.zh,addressEn:addressPresets.beijing.en,other:''};
-let lang='bi';
+let lang='zh';
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const values=()=>Object.fromEntries(ids.map(id=>[id,$(id).value.trim()]));
 function buildSignature(data,mode,logoSource){
