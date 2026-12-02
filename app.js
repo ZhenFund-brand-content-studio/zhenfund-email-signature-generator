@@ -30,15 +30,17 @@ function syncEnglish(source){
 }
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const values=()=>Object.fromEntries(ids.map(id=>[id,$(id).value.trim()]));
+// Match the actual rendered font of the Outlook “韩硕” reference signature.
+const referenceFont="'Microsoft YaHei', '微软雅黑', Arial, sans-serif";
 const signatureFonts={
- zh:{body:"'HarmonyOS Sans SC Light', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif",heading:"'HarmonyOS Sans SC Bold', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif"},
- en:{body:"'Söhne Leicht', 'Sohne Leicht', 'Söhne', Arial, sans-serif",heading:"'Söhne Halbfett', 'Söhne', Arial, sans-serif"}
+ zh:{body:referenceFont,heading:referenceFont},
+ en:{body:referenceFont,heading:referenceFont}
 };
 function signatureText(text,heading=false){
  return (String(text).match(/[\x20-\x7e\u00c0-\u024f]+|[^\x20-\x7e\u00c0-\u024f]+/g)||[]).map(part=>{
   const language=/[\p{Script=Han}\u3000-\u303f\uff00-\uffef]/u.test(part)?'zh':'en';
   const tag=heading?'b':'span';
-  return '<'+tag+' style="font-family:'+signatureFonts[language][heading?'heading':'body']+';font-weight:'+(heading?(language==='zh'?'700':'600'):'normal')+';">'+escapeHTML(part).replace(/\r\n|\r|\n/g,'<br>')+'</'+tag+'>';
+  return '<'+tag+' style="font-family:'+signatureFonts[language][heading?'heading':'body']+';font-weight:'+(heading?'700':'normal')+';">'+escapeHTML(part).replace(/\r\n|\r|\n/g,'<br>')+'</'+tag+'>';
  }).join('');
 }
 function buildSignature(data,mode,logoSource){
