@@ -11,3 +11,6 @@ textarea{font:inherit;width:100%;min-width:0;background:#fff;border:1px solid #d
 h1,h2,h3,strong,b{font-family:var(--font-title);font-weight:400}
 
 @font-face{font-family:"HarmonyOS Sans SC";src:url("fonts/HarmonyOS_Sans_Regular.ttf");font-weight:400;font-display:swap}@font-face{font-family:"HarmonyOS Sans SC Bold";src:url("fonts/HarmonyOS_Sans_Bold.ttf");font-weight:700;font-display:swap}@font-face{font-family:"Söhne";src:url("fonts/Sohne-Regular.otf");font-weight:400;font-display:swap}@font-face{font-family:"Söhne Halbfett";src:url("fonts/Sohne-Bold.otf");font-weight:600;font-display:swap}
+
+/* Original prototype font mapping: regular body and heavier names. */
+@font-face{font-family:Sohne;src:url("fonts/Sohne-Regular.otf");font-weight:400;font-display:swap}@font-face{font-family:Sohne;src:url("fonts/Sohne-Bold.otf");font-weight:700;font-display:swap}@font-face{font-family:HarmonyOS_Sans;src:url("fonts/HarmonyOS_Sans_Regular.ttf");font-weight:400;font-display:swap}@font-face{font-family:HarmonyOS_Sans;src:url("fonts/HarmonyOS_Sans_Bold.ttf");font-weight:700;font-display:swap}
