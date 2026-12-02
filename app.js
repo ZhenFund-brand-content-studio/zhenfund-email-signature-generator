@@ -31,13 +31,13 @@ function syncEnglish(source){
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const values=()=>Object.fromEntries(ids.map(id=>[id,$(id).value.trim()]));
 const signatureFonts={
- zh:{body:"'HarmonyOS Sans SC Light', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif",heading:"'HarmonyOS Sans SC Medium', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif"},
- en:{body:"'Söhne Leicht', 'Sohne Leicht', 'Söhne', Arial, sans-serif",heading:"'Söhne', 'Sohne Buch', Arial, sans-serif"}
+ zh:{body:"'HarmonyOS Sans SC', 'HarmonyOS Sans SC Regular', 'Microsoft YaHei', sans-serif",heading:"'HarmonyOS Sans SC Bold', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif"},
+ en:{body:"'Söhne', 'Sohne Buch', Arial, sans-serif",heading:"'Söhne Halbfett', 'Sohne Halbfett', 'Söhne', Arial, sans-serif"}
 };
 function signatureText(text,heading=false){
  return (String(text).match(/[\x20-\x7e\u00c0-\u024f]+|[^\x20-\x7e\u00c0-\u024f]+/g)||[]).map(part=>{
   const language=/[\p{Script=Han}\u3000-\u303f\uff00-\uffef]/u.test(part)?'zh':'en';
-  return '<span style="font-family:'+signatureFonts[language][heading?'heading':'body']+';font-weight:'+(heading?'400':'300')+';">'+escapeHTML(part).replace(/\r\n|\r|\n/g,'<br>')+'</span>';
+  return '<span style="font-family:'+signatureFonts[language][heading?'heading':'body']+';font-weight:'+(heading?(language==='zh'?'700':'600'):'400')+';">'+escapeHTML(part).replace(/\r\n|\r|\n/g,'<br>')+'</span>';
  }).join('');
 }
 function buildSignature(data,mode,logoSource){
@@ -47,8 +47,8 @@ function buildSignature(data,mode,logoSource){
  const headingFont=signatureFonts[mode==='en'?'en':'zh'].heading;
  const row=(content,style='')=>'<tr><td style="padding:0;'+style+'">'+content+'</td></tr>';
  let rows='';
- if(names.length) rows+=row(names.map(name=>signatureText(name,true)).join(' &nbsp; '),'font-family:'+headingFont+';font-size:17px;line-height:25px;font-weight:400;color:#171311;');
- if(titles.length) rows+=row(titles.map(title=>signatureText(title)).join(' · '),'padding-top:3px;font-size:13px;line-height:21px;color:#665e58;');
+ if(names.length) rows+=row(names.map(name=>signatureText(name,true)).join(' &nbsp; '),'font-family:'+headingFont+';font-size:14px;line-height:21px;font-weight:700;color:#171311;');
+ if(titles.length) rows+=row(titles.map(title=>signatureText(title)).join(' · '),'font-size:14px;line-height:21px;color:#665e58;');
  const contacts=[];
  if(data.email)contacts.push('<a href="mailto:'+escapeHTML(data.email)+'" style="color:#5c5550;text-decoration:none;">'+signatureText(data.email)+'</a>');
  if(data.phone)contacts.push('<a href="tel:'+escapeHTML(data.phone.replace(/[^+0-9]/g,''))+'" style="color:#5c5550;text-decoration:none;">'+signatureText(data.phone)+'</a>');
@@ -56,10 +56,10 @@ function buildSignature(data,mode,logoSource){
  const addresses=(mode==='zh'?[data.address]:mode==='en'?[data.addressEn]:[data.addressEn,data.address]).filter(Boolean);
  addresses.forEach(address=>contacts.push(signatureText(address)));
  if(data.other)contacts.push(signatureText(data.other));
- if(contacts.length) rows+=row(contacts.join('<br>'),'padding-top:9px;font-size:12px;line-height:20px;color:#5c5550;overflow-wrap:anywhere;');
+ if(contacts.length) rows+=row(contacts.join('<br>'),'font-size:14px;line-height:21px;color:#5c5550;overflow-wrap:anywhere;');
  const logo=window.LOGOS[mode],width=154,height=Math.round(width*logo.height/logo.width);
  rows+=row('<img src="'+escapeHTML(logoSource||logo.src)+'" alt="'+(mode==='en'?'ZhenFund':'真格基金 ZhenFund')+'" width="'+width+'" height="'+height+'" style="display:block;width:'+width+'px;height:'+height+'px;border:0;" />','padding-top:18px;');
- return '<table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-family:'+font+';font-weight:300;max-width:100%;background:#ffffff;"><tbody>'+rows+'</tbody></table>';
+ return '<table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-family:'+font+';font-size:14px;line-height:21px;font-weight:400;max-width:100%;background:#ffffff;"><tbody>'+rows+'</tbody></table>';
 }
 function render(){
  [['address','addressPresetZh','zh'],['addressEn','addressPresetEn','en']].forEach(([field,select,language])=>{
