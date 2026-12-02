@@ -8,24 +8,54 @@ const addressPresets={
 };
 const demo={nameZh:'小真',nameEn:'Zhen Xiao',titleZh:'品牌团队',titleEn:'Brand Team',email:'zhen@zhenfund.com',phone:'',wechat:'',address:addressPresets.beijing.zh,addressEn:addressPresets.beijing.en,other:''};
 let lang='zh';
+const manualEnglish=new Set();
+const titleTranslations={'品牌团队':'Brand Team','投资团队':'Investment Team','技术团队':'IT Team','运营团队':'Operations Team','财务团队':'Finance Team','法务团队':'Legal Team','人力资源团队':'Human Resources Team','行政团队':'Administration Team','合伙人':'Partner','管理合伙人':'Managing Partner','创始合伙人':'Founding Partner','投资经理':'Investment Manager','投资总监':'Investment Director','投资分析师':'Investment Analyst','分析师':'Analyst','投资副总裁':'Vice President','品牌经理':'Brand Manager','品牌总监':'Brand Director','实习生':'Intern'};
+const compoundSurnames='欧阳 司马 上官 诸葛 东方 皇甫 尉迟 公孙 慕容 司徒 司空 夏侯 令狐 宇文 长孙 端木 南宫 独孤 轩辕 百里 闻人 澹台 钟离'.split(' ');
+function englishName(name){
+ name=name.trim().replace(/\s+/g,'');
+ if(!name)return '';
+ if(!/^[\p{Script=Han}]{2,8}$/u.test(name)||!window.pinyinPro)return null;
+ const length=compoundSurnames.some(s=>name.startsWith(s))?2:1;
+ const roman=(part,surname)=>window.pinyinPro.pinyin(part,{toneType:'none',type:'array',surname}).join('');
+ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+ return cap(roman(name.slice(length),'off'))+' '+cap(roman(name.slice(0,length),'all'));
+}
+function syncEnglish(source){
+ const target={nameZh:'nameEn',titleZh:'titleEn',address:'addressEn'}[source];
+ if(!target||manualEnglish.has(target))return;
+ const value=$(source).value.trim();
+ const translated=source==='nameZh'?englishName(value):source==='titleZh'?(value?titleTranslations[value]??null:''):(value?Object.values(addressPresets).find(p=>p.zh===value)?.en??null:'');
+ $(target).value=translated??'';
+ $(target).placeholder=translated===null?'请填写对应英文':'';
+}
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const values=()=>Object.fromEntries(ids.map(id=>[id,$(id).value.trim()]));
+const signatureFonts={
+ zh:{body:"'HarmonyOS Sans SC Light', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif",heading:"'HarmonyOS Sans SC Medium', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif"},
+ en:{body:"'Söhne Leicht', 'Sohne Leicht', 'Söhne', Arial, sans-serif",heading:"'Söhne', 'Sohne Buch', Arial, sans-serif"}
+};
+function signatureText(text,heading=false){
+ return (String(text).match(/[\x20-\x7e\u00c0-\u024f]+|[^\x20-\x7e\u00c0-\u024f]+/g)||[]).map(part=>{
+  const language=/[\p{Script=Han}\u3000-\u303f\uff00-\uffef]/u.test(part)?'zh':'en';
+  return '<span style="font-family:'+signatureFonts[language][heading?'heading':'body']+';font-weight:'+(heading?'400':'300')+';">'+escapeHTML(part).replace(/\r\n|\r|\n/g,'<br>')+'</span>';
+ }).join('');
+}
 function buildSignature(data,mode,logoSource){
  const names=(mode==='zh'?[data.nameZh]:mode==='en'?[data.nameEn]:[data.nameEn,data.nameZh]).filter(Boolean);
  const titles=(mode==='zh'?[data.titleZh]:mode==='en'?[data.titleEn]:[data.titleEn,data.titleZh]).filter(Boolean);
- const font="'Sohne Leicht', 'HarmonyOS Sans SC Light', 'Microsoft YaHei', Arial, sans-serif";
- const headingFont="'Sohne Buch', 'HarmonyOS Sans SC Medium', 'Microsoft YaHei', Arial, sans-serif";
+ const font=signatureFonts[mode==='en'?'en':'zh'].body;
+ const headingFont=signatureFonts[mode==='en'?'en':'zh'].heading;
  const row=(content,style='')=>'<tr><td style="padding:0;'+style+'">'+content+'</td></tr>';
  let rows='';
- if(names.length) rows+=row(names.map(escapeHTML).join(' &nbsp; '),'font-family:'+headingFont+';font-size:17px;line-height:25px;font-weight:400;color:#171311;');
- if(titles.length) rows+=row(titles.map(escapeHTML).join(' · '),'padding-top:3px;font-size:13px;line-height:21px;color:#665e58;');
+ if(names.length) rows+=row(names.map(name=>signatureText(name,true)).join(' &nbsp; '),'font-family:'+headingFont+';font-size:17px;line-height:25px;font-weight:400;color:#171311;');
+ if(titles.length) rows+=row(titles.map(title=>signatureText(title)).join(' · '),'padding-top:3px;font-size:13px;line-height:21px;color:#665e58;');
  const contacts=[];
- if(data.email)contacts.push('<a href="mailto:'+escapeHTML(data.email)+'" style="color:#5c5550;text-decoration:none;">'+escapeHTML(data.email)+'</a>');
- if(data.phone)contacts.push('<a href="tel:'+escapeHTML(data.phone.replace(/[^+0-9]/g,''))+'" style="color:#5c5550;text-decoration:none;">'+escapeHTML(data.phone)+'</a>');
- if(data.wechat)contacts.push((mode==='en'?'WeChat: ':'微信：')+escapeHTML(data.wechat));
+ if(data.email)contacts.push('<a href="mailto:'+escapeHTML(data.email)+'" style="color:#5c5550;text-decoration:none;">'+signatureText(data.email)+'</a>');
+ if(data.phone)contacts.push('<a href="tel:'+escapeHTML(data.phone.replace(/[^+0-9]/g,''))+'" style="color:#5c5550;text-decoration:none;">'+signatureText(data.phone)+'</a>');
+ if(data.wechat)contacts.push(signatureText((mode==='en'?'WeChat: ':'微信：')+data.wechat));
  const addresses=(mode==='zh'?[data.address]:mode==='en'?[data.addressEn]:[data.addressEn,data.address]).filter(Boolean);
- addresses.forEach(address=>contacts.push(escapeHTML(address)));
- if(data.other)contacts.push(escapeHTML(data.other).replace(/\r\n|\r|\n/g,'<br>'));
+ addresses.forEach(address=>contacts.push(signatureText(address)));
+ if(data.other)contacts.push(signatureText(data.other));
  if(contacts.length) rows+=row(contacts.join('<br>'),'padding-top:9px;font-size:12px;line-height:20px;color:#5c5550;overflow-wrap:anywhere;');
  const logo=window.LOGOS[mode],width=154,height=Math.round(width*logo.height/logo.width);
  rows+=row('<img src="'+escapeHTML(logoSource||logo.src)+'" alt="'+(mode==='en'?'ZhenFund':'真格基金 ZhenFund')+'" width="'+width+'" height="'+height+'" style="display:block;width:'+width+'px;height:'+height+'px;border:0;" />','padding-top:18px;');
@@ -53,12 +83,18 @@ document.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener
 }));
 ['addressPresetZh','addressPresetEn'].forEach(id=>$(id).addEventListener('change',()=>{
  const preset=addressPresets[$(id).value];
- if(preset){$('address').value=preset.zh;$('addressEn').value=preset.en;render();}
- else{const field=id==='addressPresetZh'?'address':'addressEn';$(field).value='';render();$(field).focus();}
+ if(preset){manualEnglish.delete('addressEn');$('address').value=preset.zh;$('addressEn').value=preset.en;render();}
+ else{const field=id==='addressPresetZh'?'address':'addressEn';$(field).value='';if(field==='address')syncEnglish(field);else manualEnglish.add(field);render();$(field).focus();}
 }));
-$('form').addEventListener('input',event=>{if(event.target.tagName!=='SELECT')render();});
+$('form').addEventListener('input',event=>{
+ if(event.target.tagName==='SELECT'||event.isComposing)return;
+ const id=event.target.id;
+ if(['nameEn','titleEn','addressEn'].includes(id))manualEnglish.add(id);
+ syncEnglish(id);render();
+});
+$('form').addEventListener('compositionend',event=>{syncEnglish(event.target.id);render();});
 $('form').addEventListener('submit',e=>e.preventDefault());
-$('reset').addEventListener('click',()=>{ids.forEach(id=>$(id).value=demo[id]);render();});
+$('reset').addEventListener('click',()=>{manualEnglish.clear();ids.forEach(id=>{$(id).value=demo[id];if(['nameEn','titleEn','addressEn'].includes(id))$(id).placeholder='';});render();});
 ['desktop','mobile'].forEach(id=>$(id).addEventListener('click',()=>{$('mail').classList.toggle('mobile',id==='mobile');['desktop','mobile'].forEach(k=>{$(k).classList.toggle('active',k===id);$(k).setAttribute('aria-pressed',String(k===id));});}));
 $('copy').addEventListener('click',async()=>{
  if(!validate())return;
@@ -78,4 +114,3 @@ $('copy').addEventListener('click',async()=>{
  }
 });
 ids.forEach(id=>$(id).value=demo[id]);render();
-
