@@ -31,13 +31,13 @@ function syncEnglish(source){
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const values=()=>Object.fromEntries(ids.map(id=>[id,$(id).value.trim()]));
 const signatureFonts={
- zh:{body:"'HarmonyOS Sans SC Light', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif",heading:"'HarmonyOS Sans SC Medium', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif"},
- en:{body:"'Sohne Leicht', 'Söhne Leicht', 'Söhne', Arial, sans-serif",heading:"'Sohne Buch', 'Söhne', Arial, sans-serif"}
+ zh:{body:"'HarmonyOS Sans SC Light', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif",heading:"'HarmonyOS Sans SC Bold', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif"},
+ en:{body:"'Sohne Leicht', 'Söhne Leicht', 'Söhne', Arial, sans-serif",heading:"'Söhne Halbfett', 'Söhne', Arial, sans-serif"}
 };
 function signatureText(text,heading=false){
  return (String(text).match(/[\x20-\x7e\u00c0-\u024f]+|[^\x20-\x7e\u00c0-\u024f]+/g)||[]).map(part=>{
   const language=/[\p{Script=Han}\u3000-\u303f\uff00-\uffef]/u.test(part)?'zh':'en';
-  return '<span style="font-family:'+signatureFonts[language][heading?'heading':'body']+';font-weight:'+(heading?'400':'300')+';">'+escapeHTML(part).replace(/\r\n|\r|\n/g,'<br>')+'</span>';
+  return '<span style="font-family:'+signatureFonts[language][heading?'heading':'body']+';font-weight:'+(heading?(language==='zh'?'700':'600'):'300')+';">'+escapeHTML(part).replace(/\r\n|\r|\n/g,'<br>')+'</span>';
  }).join('');
 }
 function buildSignature(data,mode,logoSource){
